@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="page.title">My Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#home" data-i18n="brand">CHAEWON LEE</a>
+
+  <div class="language-switch" role="group" aria-label="Choose language" data-i18n-aria-label="language.group">
+    <button class="language-button" type="button" data-language="en" aria-pressed="true" data-i18n="language.english">EN</button>
+    <button class="language-button" type="button" data-language="ko" aria-pressed="false" data-i18n="language.korean">KR</button>
+  </div>
+
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" data-i18n-aria-label="theme.toggle" data-i18n="theme.toggle">Dark mode</button>
+
+  <button
+    id="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="site-nav"
+  >
+    <span data-i18n="nav.menu">Menu</span>
+  </button>
+
+  <nav id="site-nav" aria-label="Main navigation" data-i18n-aria-label="nav.label">
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#experience" data-i18n="nav.experience">Experience</a>
+    <a href="#expertise" data-i18n="nav.expertise">Expertise</a>
+    <a href="#projects" data-i18n="nav.projects">Projects</a>
+    <a href="#ai-digital" data-i18n="nav.aiDigital">AI &amp; Digital</a>
+    <a href="#github" data-i18n="nav.github">GitHub</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero" data-reveal>
+    <p class="eyebrow" data-i18n="hero.eyebrow">Engineering Meets Technology</p>
+    <h1 data-i18n="hero.name">CHAEWON LEE</h1>
+    <p class="hero-tagline">
+      <span id="hero-typing" aria-hidden="true"></span><span class="typing-cursor" aria-hidden="true">|</span>
+      <span class="visually-hidden" data-i18n="hero.typing">Experience. Innovation. Growth.</span>
+    </p>
+    <p class="hero-role" data-i18n="hero.role">Technical Sales | Engineering | AI &amp; Digital Transformation</p>
+    <p class="hero-summary" data-i18n="hero.summary">
+      Bridging engineering expertise and business solutions through technology, data, and continuous learning.
+    </p>
+    <ul class="hero-highlights" aria-label="Professional highlights" data-i18n-aria-label="hero.highlightsLabel">
+      <li data-i18n="hero.highlightExperience">20 Years of Experience</li>
+      <li data-i18n="hero.highlightEngineering">Engineering</li>
+      <li data-i18n="hero.highlightDigital">AI &amp; Digital Transformation</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#experience" data-i18n="hero.exploreExperience">Explore My Experience</a>
+      <a class="button button-secondary" href="#projects" data-i18n="hero.viewProjects">View Projects</a>
+    </div>
+  </section>
+
+  <section id="about" class="content-section" data-reveal>
+    <h2 data-i18n="about.title">About Me</h2>
+    <div class="about-layout">
+      <img src="images/profile.jpg" alt="Portrait photo of CHAEWON LEE" data-i18n-alt="about.photoAlt">
+      <div class="about-copy">
+        <p data-i18n="about.paragraph1">
+          I am an engineering-based technical sales professional with approximately 20 years of experience in the Oil &amp; Gas, Petrochemical, Chemical, and Power industries.
+        </p>
+        <p data-i18n="about.paragraph2">
+          Throughout my career, I have been involved in the project lifecycle, from technical inquiries and engineering reviews to quotations, commercial negotiations, order acquisition, project coordination, and after-sales support.
+        </p>
+        <p data-i18n="about.paragraph3">
+          My professional experience includes Air Cooled Heat Exchangers (ACHE), industrial equipment, package systems, and cryogenic high-pressure equipment.
+        </p>
+        <p data-i18n="about.paragraph4">
+          I believe effective technical sales requires engineering knowledge as well as the ability to understand customer needs, solve problems, coordinate stakeholders, and create business value.
+        </p>
+        <p data-i18n="about.paragraph5">
+          I am currently expanding my capabilities in AI, software development, and digital transformation to explore better ways to work and solve real-world business problems.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="content-section" data-reveal>
+    <h2 data-i18n="experience.title">Professional Experience</h2>
+    <div class="experience-grid">
+      <article class="experience-card">
+        <h3 data-i18n="experience.sales.title">Industrial Equipment Technical Sales</h3>
+        <p data-i18n="experience.sales.summary">
+          Technical sales experience across Oil &amp; Gas, Petrochemical, Chemical, and Power industries, including ACHE and industrial equipment.
+        </p>
+        <ul>
+          <li data-i18n="experience.sales.item1">RFQ and specification review</li>
+          <li data-i18n="experience.sales.item2">Technical and commercial proposals, quotations, and negotiation</li>
+          <li data-i18n="experience.sales.item3">EPC and end-user communication</li>
+        </ul>
+      </article>
+
+      <article class="experience-card">
+        <h3 data-i18n="experience.project.title">Engineering &amp; Project Coordination</h3>
+        <p data-i18n="experience.project.summary">
+          Engineering review and coordination from technical clarification through delivery and after-sales support.
+        </p>
+        <ul>
+          <li data-i18n="experience.project.item1">Equipment specification review, basic design, and heat-transfer calculations</li>
+          <li data-i18n="experience.project.item2">Technical clarification and project delivery coordination</li>
+          <li data-i18n="experience.project.item3">After-sales support and technical issue resolution</li>
+        </ul>
+      </article>
+
+      <article class="experience-card">
+        <h3 data-i18n="experience.cryogenic.title">Cryogenic &amp; Hydrogen Technology</h3>
+        <p data-i18n="experience.cryogenic.summary">
+          Experience related to liquefied hydrogen and cryogenic high-pressure equipment.
+        </p>
+        <ul>
+          <li data-i18n="experience.cryogenic.item1">P&amp;ID and HAZOP review</li>
+          <li data-i18n="experience.cryogenic.item2">Equipment investment and purchasing review</li>
+          <li data-i18n="experience.cryogenic.item3">Cryogenic vaporizer development and patent-related work</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="career-highlights">
+      <h3 data-i18n="experience.highlights.title">Career Highlights</h3>
+      <div class="highlight-grid">
+        <article class="highlight-card">
+          <h4 data-i18n="experience.highlight.duqm.title">Duqm Project Delivery Response</h4>
+          <p data-i18n="experience.highlight.duqm.summary">Delivery coordination and schedule response in an international project context.</p>
+        </article>
+        <article class="highlight-card">
+          <h4 data-i18n="experience.highlight.china.title">China EPC &amp; End-User Technical Discussions</h4>
+          <p data-i18n="experience.highlight.china.summary">Technical communication and clarification with EPC and end-user stakeholders.</p>
+        </article>
+        <article class="highlight-card">
+          <h4 data-i18n="experience.highlight.afc.title">Compressor Package Air Fin Cooler (AFC) Review</h4>
+          <p data-i18n="experience.highlight.afc.summary">Air Fin Cooler (air-cooled heat exchanger) technical review and clarification for a compressor package.</p>
+        </article>
+        <article class="highlight-card">
+          <h4 data-i18n="experience.highlight.hydrogen.title">Hydrogen Equipment Investment Review</h4>
+          <p data-i18n="experience.highlight.hydrogen.summary">Equipment and purchasing considerations for hydrogen-related facilities.</p>
+        </article>
+        <article class="highlight-card">
+          <h4 data-i18n="experience.highlight.vaporizer.title">Cryogenic High-Pressure Vaporizer</h4>
+          <p data-i18n="experience.highlight.vaporizer.summary">Development experience and patent-related work.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="expertise" class="content-section" data-reveal>
+    <h2 data-i18n="expertise.title">Expertise</h2>
+    <div class="expertise-grid">
+      <article class="expertise-card">
+        <h3 data-i18n="expertise.engineering.title">Engineering</h3>
+        <ul>
+          <li data-i18n="expertise.engineering.item1">ACHE &amp; Heat Exchangers</li>
+          <li data-i18n="expertise.engineering.item2">ASME</li>
+          <li data-i18n="expertise.engineering.item3">API 661</li>
+          <li data-i18n="expertise.engineering.item4">P&amp;ID and HAZOP Review</li>
+        </ul>
+      </article>
+      <article class="expertise-card">
+        <h3 data-i18n="expertise.sales.title">Technical Sales</h3>
+        <ul>
+          <li data-i18n="expertise.sales.item1">RFQ and Specification Review</li>
+          <li data-i18n="expertise.sales.item2">Technical Proposals and Quotations</li>
+          <li data-i18n="expertise.sales.item3">Cost Estimation</li>
+          <li data-i18n="expertise.sales.item4">Commercial Negotiation</li>
+        </ul>
+      </article>
+      <article class="expertise-card">
+        <h3 data-i18n="expertise.project.title">Project Management</h3>
+        <ul>
+          <li data-i18n="expertise.project.item1">Project Coordination</li>
+          <li data-i18n="expertise.project.item2">EPC Interface</li>
+          <li data-i18n="expertise.project.item3">Delivery Coordination</li>
+          <li data-i18n="expertise.project.item4">Technical Issue Resolution</li>
+        </ul>
+      </article>
+      <article class="expertise-card">
+        <h3 data-i18n="expertise.digital.title">Digital Skills</h3>
+        <h4 data-i18n="expertise.digital.professional">Professional</h4>
+        <p data-i18n="expertise.digital.professionalItems">Excel, Engineering Documentation</p>
+        <h4 data-i18n="expertise.digital.learning">Learning</h4>
+        <p data-i18n="expertise.digital.learningItems">Python, HTML, CSS, JavaScript</p>
+        <h4 data-i18n="expertise.digital.exploring">Exploring</h4>
+        <p data-i18n="expertise.digital.exploringItems">AI Automation, Data Analytics, Power BI</p>
+      </article>
+    </div>
+
+  </section>
+
+
+  <section id="projects" class="content-section" data-reveal>
+    <h2 data-i18n="projects.title">Selected Projects</h2>
+    <div class="project-grid curated-projects">
+      <article class="project-card">
+        <p class="project-type" data-i18n="projects.industrial.type">Professional Experience</p>
+        <h3 data-i18n="projects.industrial.title">Industrial Equipment Project Experience</h3>
+        <p data-i18n="projects.industrial.overview">An anonymized view of technical sales and project coordination for industrial equipment.</p>
+        <dl>
+          <dt data-i18n="projects.labels.role">My Role</dt>
+          <dd data-i18n="projects.industrial.role">Specification review, technical and commercial proposals, stakeholder coordination, and delivery follow-up.</dd>
+          <dt data-i18n="projects.labels.focus">Focus</dt>
+          <dd data-i18n="projects.industrial.focus">Aligning equipment requirements, customer needs, and project schedules.</dd>
+          <dt data-i18n="projects.labels.learning">Outcome / Learning</dt>
+          <dd data-i18n="projects.industrial.learning">Engineering context and clear communication support coordination across project stakeholders.</dd>
+        </dl>
+      </article>
+
+      <article class="project-card">
+        <p class="project-type" data-i18n="projects.hydrogen.type">Professional Experience</p>
+        <h3 data-i18n="projects.hydrogen.title">Hydrogen &amp; Cryogenic Technology</h3>
+        <p data-i18n="projects.hydrogen.overview">Experience related to hydrogen facilities and cryogenic high-pressure equipment.</p>
+        <dl>
+          <dt data-i18n="projects.labels.role">My Role</dt>
+          <dd data-i18n="projects.hydrogen.role">Equipment investment and purchasing review, P&amp;ID and HAZOP review, and development-related work.</dd>
+          <dt data-i18n="projects.labels.focus">Focus</dt>
+          <dd data-i18n="projects.hydrogen.focus">Considering technical requirements and commercial context together.</dd>
+          <dt data-i18n="projects.labels.learning">Outcome / Learning</dt>
+          <dd data-i18n="projects.hydrogen.learning">Cryogenic high-pressure vaporizer development and patent-related experience.</dd>
+        </dl>
+      </article>
+
+      <article class="project-card">
+        <p class="project-type" data-i18n="projects.analytics.type">Learning Project</p>
+        <h3 data-i18n="projects.analytics.title">Sales Data Analytics</h3>
+        <p data-i18n="projects.analytics.overview">A planned sample report for monthly sales, shipment volume, and small-order patterns.</p>
+        <dl>
+          <dt data-i18n="projects.labels.objective">Objective</dt>
+          <dd data-i18n="projects.analytics.objective">Explore how clear summaries can support business review and decision-making.</dd>
+          <dt data-i18n="projects.labels.tools">Tools</dt>
+          <dd data-i18n="projects.analytics.tools">Excel; Power BI (exploring)</dd>
+          <dt data-i18n="projects.labels.learning">Learning Goal</dt>
+          <dd data-i18n="projects.analytics.learning">Practice data cleanup, analysis, and reporting with synthetic or approved anonymized data.</dd>
+        </dl>
+      </article>
+
+      <article class="project-card">
+        <p class="project-type" data-i18n="projects.automation.type">Learning Project</p>
+        <h3 data-i18n="projects.automation.title">Business Process Automation</h3>
+        <p data-i18n="projects.automation.overview">A learning project exploring Python and AI-assisted workflows for repetitive tasks.</p>
+        <dl>
+          <dt data-i18n="projects.labels.objective">Objective</dt>
+          <dd data-i18n="projects.automation.objective">Map a repeatable workflow and explore how an email draft could be prepared more efficiently.</dd>
+          <dt data-i18n="projects.labels.tools">Tools</dt>
+          <dd data-i18n="projects.automation.tools">Python and AI tools (learning)</dd>
+          <dt data-i18n="projects.labels.learning">Learning Goal</dt>
+          <dd data-i18n="projects.automation.learning">Practice breaking a business task into clear steps and safe automation ideas.</dd>
+        </dl>
+      </article>
+    </div>
+
+    <section id="github" class="github-subsection" data-reveal>
+      <h3 data-i18n="github.title">GitHub Projects</h3>
+      <p data-i18n="github.intro">Public repositories will be loaded from GitHub.</p>
+      <div id="github-filters" class="github-filters" aria-label="Filter repositories by language" data-i18n-aria-label="github.filtersLabel"></div>
+      <p id="github-status" aria-live="polite" data-i18n="github.initialStatus">GitHub repository list is ready to load.</p>
+      <button id="github-retry" type="button" hidden data-i18n="github.retry">Try again</button>
+      <div id="github-projects" class="project-grid" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <section id="ai-digital" class="content-section" data-reveal>
+    <h2 data-i18n="aiDigital.title">AI &amp; Digital Transformation</h2>
+    <p data-i18n="aiDigital.intro">Building on engineering and technical sales experience through continuous learning and practical exploration.</p>
+    <div class="digital-grid">
+      <article class="digital-card">
+        <p class="project-type" data-i18n="aiDigital.learningStatus">Learning</p>
+        <h3 data-i18n="aiDigital.codyssey.title">AI Codyssey</h3>
+        <p data-i18n="aiDigital.codyssey.summary">Learning software fundamentals and documenting progress through small projects.</p>
+      </article>
+      <article class="digital-card">
+        <p class="project-type" data-i18n="aiDigital.exploringStatus">Exploring</p>
+        <h3 data-i18n="aiDigital.workflow.title">AI-Assisted Workflows</h3>
+        <p data-i18n="aiDigital.workflow.summary">Exploring workflow mapping and email draft assistance without using confidential business information.</p>
+      </article>
+      <article class="digital-card">
+        <p class="project-type" data-i18n="aiDigital.conceptStatus">Concept</p>
+        <h3 data-i18n="aiDigital.heatlink.title">Heatlink</h3>
+        <p data-i18n="aiDigital.heatlink.summary">An idea and planning effort connecting engineering knowledge with digital tools.</p>
+      </article>
+    </div>
+  </section>
+
+    <section id="contact" class="content-section" data-reveal>
+     <h2 data-i18n="contact.title">Contact</h2>
+     <p id="contact-notice" class="form-note" data-i18n="contact.notice">Messages are sent through Formspree after you submit this form.</p>
+     <div class="contact-links">
+       <a id="contact-github" href="#" target="_blank" rel="noopener noreferrer" hidden data-i18n="contact.githubLink">GitHub</a>
+     </div>
+
+    <form id="contact-form" action="https://formspree.io/f/mzegjvyl" method="POST" novalidate>
+      <label for="name" data-i18n="contact.name">Name</label>
+      <input id="name" name="name" type="text" required>
+      <small id="name-error" class="error-message"></small>
+
+      <label for="email" data-i18n="contact.email">Email</label>
+      <input id="email" name="email" type="email" required>
+      <small id="email-error" class="error-message"></small>
+
+      <label for="message" data-i18n="contact.message">Message</label>
+      <textarea id="message" name="message" required></textarea>
+     <small id="message-error" class="error-message"></small>
+
+     <button type="submit" data-i18n="contact.send">Send</button>
+      <p id="form-status" aria-live="polite" data-i18n="contact.formStatus"></p>
+    </form>
+
+    </section>
+</main>
+
+<button id="scroll-top" type="button" aria-label="Scroll to top" data-i18n-aria-label="scrollTop.label">
+  <span data-i18n="scrollTop.label">Back to top</span>
+</button>
+
+<footer>
+   <p data-i18n="footer.copyright">© 2026 CHAEWON LEE</p>
+</footer>
+
+</body>
+</html>
