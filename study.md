@@ -1,4 +1,4 @@
-# 포트폴리오 미션 학습 노트
+﻿# 포트폴리오 미션 학습 노트
 
 이 파일은 포트폴리오 미션을 진행하며 배운 내용을 정리하는 노트입니다. 각 단계를 공부할 때마다 핵심 개념, 코드의 역할, 직접 해 본 내용을 이어서 기록합니다.
 
@@ -804,7 +804,7 @@ header.scrolled {
 - The GitHub username is set to `Chaewon81`; the supplied repository URL is recorded in `README.md`.
 - AFC is described as Air Fin Cooler (air-cooled heat exchanger).
 - A static consistency check found 140 unique HTML translation keys and no missing Korean dictionary entries.
-- Still needed for final delivery: a Formspree Form ID for real email delivery, optional public email address, browser review/screenshots, and GitHub Pages deployment. The local directory is not currently a Git repository, and network access to GitHub is unavailable in this environment, so remote inspection/push could not be done here.
+- At that point, Formspree setup, screenshots, and GitHub Pages deployment were still pending. Later notes below record their completion.
 
 ### Contact option update
 
@@ -814,7 +814,7 @@ Note: the mailto: option does not send a message automatically. If the mission b
 
 ### Formspree connection update
 
-The form now posts to the Formspree endpoint supplied by the owner (`https://formspree.io/f/mzegjvyl`) with `fetch()` and `FormData`. It displays loading, success, and error status messages. A real submission still needs to be made in the browser to confirm delivery and any Formspree dashboard settings.
+The form now posts to the Formspree endpoint supplied by the owner (`https://formspree.io/f/mzegjvyl`) with `fetch()` and `FormData`. It displays loading, success, and error status messages. The owner supplied a Formspree confirmation screenshot showing a submission was received. Its email address is masked in the copy used by the portfolio.
 
 ### README screenshots
 
@@ -827,3 +827,12 @@ The form now posts to the Formspree endpoint supplied by the owner (`https://for
 - Linked `images/portfolio-mobile.png` for the mobile layout.
 - Linked `images/portfolio-full-page.png` as a full-page PNG download because the tall image is easier to view separately.
 - Kept the existing desktop Hero and privacy-redacted Formspree confirmation screenshots in the README.
+
+### GitHub Pages deployment completed
+
+- Initialized the local `my-portfolio` folder as a Git repository and connected `origin` to `Chaewon81/1-1-my_portfolio`.
+- Committed the portfolio files and pushed the `main` branch. The commit author uses the account's GitHub noreply email.
+- Enabled GitHub Pages from `main` at `/` using the saved GitHub credential without printing the token.
+- The site URL returned HTTP 200 and the page title marker was present during the deployment check: `https://chaewon81.github.io/1-1-my_portfolio/`.
+
+

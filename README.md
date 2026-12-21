@@ -6,8 +6,8 @@ A bilingual portfolio combining engineering-based technical sales experience wit
 
 - Repository target: [Chaewon81/1-1-my_portfolio](https://github.com/Chaewon81/1-1-my_portfolio)
 - GitHub username for repository cards: `Chaewon81` (configured in `js/script.js`)
-- GitHub Pages: not published yet. The expected project URL is `https://chaewon81.github.io/1-1-my_portfolio/` once Pages is enabled; verify the actual URL after publishing.
-- Contact form: validation and Formspree AJAX submission are implemented with endpoint `mzegjvyl`; a real delivery should be confirmed with one submission.
+- GitHub Pages: [https://chaewon81.github.io/1-1-my_portfolio/](https://chaewon81.github.io/1-1-my_portfolio/) (published; returned HTTP 200 during the deployment check).
+- Contact form: validation and Formspree AJAX submission are implemented with endpoint `mzegjvyl`; a successful submission is documented in the Formspree screenshot below.
 - Formspree submission screenshot: included below (email address masked).
 - Desktop Hero, mobile view, and full-page interface screenshots are included below.
 
@@ -57,7 +57,7 @@ Open `index.html` with a local web server such as VS Code Live Server. GitHub AP
 
 1. Confirm the Formspree form settings and recipient email for endpoint `mzegjvyl`.
 2. Review career and project wording for factual accuracy and confidentiality.
-3. Connect this local folder to the repository above, enable GitHub Pages, and record the actual live URL.
+3. Share the live site URL above. Future changes pushed to `main` will be published from the repository root.
 4. Add desktop, mobile, and dark-theme screenshots after reviewing the published page.
 
 ## 한국어 안내
@@ -65,5 +65,7 @@ Open `index.html` with a local web server such as VS Code Live Server. GitHub AP
 엔지니어링 기반 기술영업 경력과 AI·소프트웨어 학습을 함께 소개하는 한·영 포트폴리오입니다. 순수 HTML, CSS, JavaScript로 제작했습니다.
 
 영어/한국어 전환, 반응형 메뉴, 테마 저장과 시스템 테마 감지, GitHub 저장소 API와 언어 필터, 폼 검증과 Formspree AJAX 이메일 전송을 포함합니다. README에 다크 테마 Hero, 모바일 화면, 전체 페이지, 이메일 주소를 가린 Formspree 제출 확인 캡처를 연결했습니다. GitHub Pages 배포는 남아 있습니다.
+
+
 
 

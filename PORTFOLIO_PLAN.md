@@ -23,7 +23,7 @@ my-portfolio/
 
 The page now has professional Hero/About copy, seven-item navigation, Experience and Career Highlights, four Expertise groups, four curated project cards, AI & Digital, and a GitHub container nested under Projects. It has EN/KR switching with saved language, responsive section/card styling, dark mode with saved preference and system detection, and a section reveal observer. It also retains the form, mobile navigation, smooth scrolling, scroll-to-top, and scroll-state header.
 
-Current status: the GitHub username is configured as `Chaewon81`, and `README.md` is present. The Formspree AJAX flow is connected to endpoint `mzegjvyl`; a real submission still needs to be confirmed. The supplied repository URL is documented, but this local folder is not yet connected to it; deployment and browser review remain.
+Current status: the GitHub username is configured as `Chaewon81`, and `README.md` is present. The Formspree AJAX flow is connected to endpoint `mzegjvyl`; the owner supplied a screenshot confirming a submission. The local project is connected to the supplied repository and published through GitHub Pages at `https://chaewon81.github.io/1-1-my_portfolio/`. The site returned HTTP 200 during the deployment check.
 
 ## 3. Target information architecture
 
@@ -216,7 +216,7 @@ Implementation requirements:
 4. Which analytics/automation examples are working artifacts versus concepts or learning exercises.
 5. Whether “Power BI” should be labeled Exploring or Learning.
 6. Any project result or metric that is both accurate and safe to publish.
-7. The current workspace is not connected to the supplied GitHub repository remote yet.
+7. The local project was pushed to the supplied GitHub repository; GitHub Pages is enabled from `main` at the repository root.
 
 Until confirmed, keep these items as prompts or use the non-quantified drafts above.
 
@@ -234,18 +234,21 @@ Until confirmed, keep these items as prompts or use the non-quantified drafts ab
 | GitHub API via fetch/async/await, repository cards, loading/success/error/empty/rate-limit states, retry | Implemented; username configured as `Chaewon81` | Review live API behavior in a browser. |
 | Bonus: filter repositories by language | Implemented | Review generated filter options in a browser. |
 | Bonus: Hero typing effect | Implemented with reduced-motion support and translated text | Review in a browser. |
-| Bonus: real email sending | Formspree AJAX submission is connected to endpoint `mzegjvyl` | Confirm a real submission and recipient delivery. |
+| Bonus: real email sending | Formspree submission is confirmed in the supplied screenshot; endpoint `mzegjvyl` is connected | Keep the recipient confirmation screenshot privacy-redacted. |
 | Bonus: follow system color scheme | Implemented and respects a saved manual choice | Review on a device with both system settings. |
 | README with project summary and setup details | Implemented | Add deployed URL and screenshots after publishing. |
-| GitHub Pages deployment | Not done | Connect this local folder to the supplied repository, publish, and confirm the live URL. |
+| GitHub Pages deployment | Published at `https://chaewon81.github.io/1-1-my_portfolio/` | Confirm the link remains reachable after future updates. |
 | Confidentiality and factual accuracy | Draft avoids customer-specific identifiers and invented metrics | Owner should review public wording and approve contact email before publishing. |
 
 ### Remaining inputs and delivery steps
 
-1. Confirm the Formspree recipient address and a successful real submission.
+1. Keep the Formspree confirmation screenshot privacy-redacted and review future submissions.
 2. Public email address, if the email link should be visible.
 3. Browser review and screenshots.
-4. Connect and publish to `https://github.com/Chaewon81/1-1-my_portfolio`; then record the actual GitHub Pages URL.
+4. Keep the live site URL documented as `https://chaewon81.github.io/1-1-my_portfolio/` and review future changes there.
+
+
+
 
 
 
