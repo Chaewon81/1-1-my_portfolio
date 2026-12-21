@@ -34,7 +34,7 @@ Use seven primary navigation items. Keep Career Highlights inside Experience as 
 | 1 | Hero | `home` | Name, professional identity, concise value statement, calls to action |
 | 2 | About Me | `about` | Bilingual career summary and profile image |
 | 3 | Experience | `experience` | Career areas and anonymized career highlights |
-| 4 | Expertise | `expertise` | Four skill groups with proficiency status |
+| 4 | Expertise | `skills` | Four skill groups with proficiency status |
 | 5 | Projects | `projects` | Four curated work/learning case studies |
 | 6 | AI & Digital | `ai-digital` | AI Codyssey, automation learning, analytics, Heatlink idea |
 | 7 | GitHub | `github` | Repositories loaded from the GitHub API |
@@ -225,9 +225,9 @@ Until confirmed, keep these items as prompts or use the non-quantified drafts ab
 | Requirement | Status | Remaining work |
 |---|---|---|
 | Plain HTML, CSS, and JavaScript; required folder structure | Implemented | Keep relative paths intact when publishing. |
-| Semantic sections, navigation, image alternative text, form labels | Implemented | Review in a browser. |
+| Semantic sections, navigation, image alternative text, form labels, and footer GitHub link | Implemented | Keep labels and links accurate. |
 | Bilingual content and saved language preference | Implemented; 140 distinct HTML translation keys have Korean dictionary entries | Review switching and persisted preference in a browser. |
-| CSS variables, responsive grid/flex layouts, two breakpoints, mobile menu | Implemented | Review desktop, tablet, and phone widths in a browser. |
+| CSS variables for colors, font, and spacing; mobile-first Grid/Flexbox layouts; 768px/1024px breakpoints; mobile menu | Implemented | Keep the mobile-first order when editing styles. |
 | Dark mode, saved manual preference, and system preference detection | Implemented | Review contrast and saved/system behavior in a browser. |
 | Hover/focus states, reduced-motion handling, IntersectionObserver reveal at 0.2 threshold | Implemented | Review keyboard focus and motion in a browser. |
 | Required JavaScript events and state updates | Implemented across menu, language, theme, form, GitHub API/filter, and scroll UI | Review the interactions in a browser. |
@@ -236,16 +236,14 @@ Until confirmed, keep these items as prompts or use the non-quantified drafts ab
 | Bonus: Hero typing effect | Implemented with reduced-motion support and translated text | Review in a browser. |
 | Bonus: real email sending | Formspree submission is confirmed in the supplied screenshot; endpoint `mzegjvyl` is connected | Keep the recipient confirmation screenshot privacy-redacted. |
 | Bonus: follow system color scheme | Implemented and respects a saved manual choice | Review on a device with both system settings. |
-| README with project summary and setup details | Implemented | Add deployed URL and screenshots after publishing. |
+| README with project summary, technology, deployed URL, and screenshots | Implemented | Keep the live URL and screenshot links current. |
 | GitHub Pages deployment | Published at `https://chaewon81.github.io/1-1-my_portfolio/` | Confirm the link remains reachable after future updates. |
-| Confidentiality and factual accuracy | Draft avoids customer-specific identifiers and invented metrics | Owner should review public wording and approve contact email before publishing. |
+| Confidentiality and factual accuracy | No customer-specific identifiers or invented metrics; Formspree screenshot masks the email address | Owner should review career wording periodically. |
 
 ### Remaining inputs and delivery steps
 
-1. Keep the Formspree confirmation screenshot privacy-redacted and review future submissions.
-2. Public email address, if the email link should be visible.
-3. Browser review and screenshots.
-4. Keep the live site URL documented as `https://chaewon81.github.io/1-1-my_portfolio/` and review future changes there.
+1. Keep the Formspree confirmation screenshot privacy-redacted.
+2. Review the live page after future changes at `https://chaewon81.github.io/1-1-my_portfolio/`.
 
 
 

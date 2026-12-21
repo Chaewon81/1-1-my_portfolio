@@ -151,6 +151,7 @@
   'contact.formStatus': '',
   'scrollTop.label': '맨 위로',
   'footer.copyright': '© 2026 CHAEWON LEE',
+  'footer.github': 'GitHub',
   'form.nameRequired': '이름을 입력해 주세요.',
   'form.emailRequired': '이메일을 입력해 주세요.',
   'form.emailInvalid': '올바른 이메일 주소를 입력해 주세요.',
@@ -161,6 +162,7 @@
 };
 
 const englishMessages = {
+  'footer.github': 'GitHub',
   'contact.githubLink': 'GitHub',
   'github.loading': 'Loading repositories…',
   'github.error': 'Could not load projects. Please try again.',
@@ -555,29 +557,32 @@ function renderGithubProjects() {
     return;
   }
 
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+
   const cards = visibleRepositories.map(({ name, description, language, stargazers_count, html_url }) => {
     const card = document.createElement('article');
     card.classList.add('project-card', 'github-card');
-
-    const title = document.createElement('h4');
-    title.textContent = name;
-
-    const summary = document.createElement('p');
-    summary.textContent = description || translatedMessage('github.noDescription');
-
-    const metadata = document.createElement('p');
     const languageText = language || translatedMessage('github.noLanguage');
-    metadata.textContent = `${translatedMessage('github.languageLabel')}: ${languageText} · ${translatedMessage('github.starsLabel')}: ${stargazers_count}`;
+    const repositoryUrl = new URL(html_url);
 
-    const link = document.createElement('a');
-    link.href = html_url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = translatedMessage('github.openRepo');
+    if (repositoryUrl.protocol !== 'https:' || repositoryUrl.hostname !== 'github.com') {
+      return null;
+    }
 
-    card.append(title, summary, metadata, link);
+    card.innerHTML = `
+      <h4>${escapeHtml(name)}</h4>
+      <p>${escapeHtml(description || translatedMessage('github.noDescription'))}</p>
+      <p>${escapeHtml(translatedMessage('github.languageLabel'))}: ${escapeHtml(languageText)} · ${escapeHtml(translatedMessage('github.starsLabel'))}: ${Number(stargazers_count) || 0}</p>
+      <a href="${escapeHtml(repositoryUrl.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(translatedMessage('github.openRepo'))}</a>
+    `;
     return card;
-  });
+  }).filter(Boolean);
 
   githubProjectsContainer.replaceChildren(...cards);
   setGithubStatus('github.success', false, visibleRepositories.length);
@@ -585,7 +590,7 @@ function renderGithubProjects() {
 
 async function fetchGithubProjects() {
   githubRetryButton.hidden = true;
-  // Clear these containers with a fixed empty string; API text is never inserted as HTML.
+  // Clear old UI; dynamic repository values are escaped before template rendering.
   githubProjectsContainer.innerHTML = '';
   githubFiltersContainer.innerHTML = '';
   setGithubStatus('github.loading');

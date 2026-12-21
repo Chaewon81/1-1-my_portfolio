@@ -836,3 +836,12 @@ The form now posts to the Formspree endpoint supplied by the owner (`https://for
 - The site URL returned HTTP 200 and the page title marker was present during the deployment check: `https://chaewon81.github.io/1-1-my_portfolio/`.
 
 
+
+### Final mission audit corrections
+
+- Converted the base CSS rules to mobile-first, with layout enhancements at 769px and the full desktop navigation at 1025px (the mission's 768px and 1024px breakpoints).
+- Added the required Skills anchor while keeping the visible section title as Expertise.
+- Added a GitHub social link in the Footer and made the scrolled header use the surface background color.
+- Added root CSS variables for the base font and spacing tokens.
+- Rendered GitHub cards from an escaped template literal and kept repository links restricted to HTTPS `github.com` URLs.
+- Documented the 60px header, 300px scroll-to-top, and 0.2 reveal thresholds in README.
