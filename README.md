@@ -58,7 +58,13 @@ Open `index.html` with a local web server such as VS Code Live Server. GitHub AP
 - The header gains its scrolled background after 60px.
 - The scroll-to-top button appears after 300px.
 - Section reveal uses an `IntersectionObserver` threshold of `0.2`.
-- Responsive breakpoints are 768px and 1024px; base styles target mobile first.
+- Responsive breakpoints are 768px and 1024px. Below 769px, content and navigation use a compact stacked layout with a menu button; from 769px the About layout gains columns; from 1025px the full horizontal navigation replaces the menu button.
+- CSS starts with the small-screen layout, then adds wider-screen changes at each breakpoint. On phones, the initial layout can use its needed single-column rules directly; the browser only applies column and desktop navigation changes at wider viewports, keeping the small-screen first layout straightforward.
+- Theme startup first checks `localStorage`; if there is no saved choice, it follows the device's light/dark preference. Pressing the theme button updates the page and saves the explicit choice for the next visit.
+- On mobile, the menu button toggles the navigation and `aria-expanded`; choosing a section link closes the menu. Scrolling past 60px styles the header, and past 300px reveals the scroll-to-top button.
+- GitHub shows loading while requesting data, cards on success, a message when there are no repositories (or none for the chosen language), and an error with a retry button when a request fails or is rate-limited.
+- Contact fields are checked on blur and on submit. If an error is already visible, typing updates it immediately; valid input clears the message. A valid submission shows sending/success/error status.
+- `addEventListener()` keeps JavaScript behavior in `script.js` instead of mixing it into HTML attributes. Fixed controls have their own listeners; GitHub filter buttons receive listeners when the buttons are rendered.
 - The site publishes from `main` at the repository root. Future pushes to `main` update the live site.
 - Formspree endpoint `mzegjvyl` handles contact form submissions.
 

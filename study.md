@@ -23,12 +23,12 @@ HTML, CSS, JavaScript만 사용해 반응형 자기소개 웹사이트를 만듭
 - [x] 4. Flexbox, Grid, 반응형 레이아웃 기초
 - [x] 5. JavaScript 기초, DOM 선택과 이벤트 처리
 - [x] 6. 모바일 메뉴, 부드러운 이동, 스크롤 버튼, 스크롤 헤더
-- [ ] 7. 다크 모드와 localStorage 저장
-- [ ] 8. Intersection Observer로 스크롤 애니메이션
+- [x] 7. 다크 모드와 localStorage 저장
+- [x] 8. Intersection Observer로 스크롤 애니메이션
 - [x] 9. 문의 폼 유효성 검사
-- [ ] 10. GitHub API, fetch, async/await, 화면 상태 표시
-- [ ] 11. GitHub Pages 배포와 README 작성
-- [ ] 보너스: 언어 필터, 타자 효과, 실제 이메일 전송, 시스템 테마 감지
+- [x] 10. GitHub API, fetch, async/await, 화면 상태 표시
+- [x] 11. GitHub Pages 배포와 README 작성
+- [x] 보너스: 언어 필터, 타자 효과, 실제 이메일 전송, 시스템 테마 감지
 
 ## 1단계: 프로젝트 구조와 HTML 시작
 
@@ -764,9 +764,9 @@ header.scrolled {
 ### 7단계: 미션 요구사항 대조
 
 - GitHub 저장소 UI를 Projects 섹션 안의 GitHub 하위 영역으로 두어 미션의 API 표시 위치 요구를 맞췄습니다.
-- 기본 반응형 레이아웃에는 1024px과 768px 기준이 있습니다.
+- 기본 스타일은 모바일 화면을 먼저 구성하고, 769px과 1025px에서 넓은 화면용 배치를 추가합니다.
 - 새로 추가한 상태: 언어 저장, 테마 저장/시스템 감지, 섹션 reveal.
-- 미션 기능 중 GitHub fetch의 네 상태, 보너스 언어 필터, 타자 효과, 실제 이메일 전송, README/배포가 남아 있습니다. 상세 표는 `PORTFOLIO_PLAN.md`를 참고합니다.
+- GitHub fetch의 로딩/성공/오류/빈 상태, 보너스 언어 필터와 타자 효과, Formspree 이메일 전송, README와 배포를 완료했습니다.
 
 ### 8단계: GitHub API, 프로젝트 필터, Hero 타자 효과
 
@@ -845,3 +845,69 @@ The form now posts to the Formspree endpoint supplied by the owner (`https://for
 - Added root CSS variables for the base font and spacing tokens.
 - Rendered GitHub cards from an escaped template literal and kept repository links restricted to HTTPS `github.com` URLs.
 - Documented the 60px header, 300px scroll-to-top, and 0.2 reveal thresholds in README.
+
+### 평가 피드백 반영: 폼, 상태 관리, 파일 연결
+
+이 아래 내용은 앞의 초기 계획에 남아 있는 완료 전 설명을 현재 코드에 맞춰 보충합니다.
+
+#### 폼을 입력하는 동안 오류 확인
+
+- `blur` 이벤트는 입력 칸에서 다른 곳으로 이동할 때 실행합니다. 이때 이름·이메일·메시지 중 해당 칸을 검사해 필요한 오류를 보여줍니다.
+- 오류가 보이는 상태에서 `input` 이벤트가 일어나면 값이 유효한지 다시 검사합니다. 고친 값이 유효하면 오류를 지우고, 여전히 틀렸으면 알맞은 안내를 유지합니다.
+- 제출 시에도 세 칸을 다시 검사합니다. 모두 유효할 때만 Formspree로 전송하고, 전송 중·성공·실패 상태를 화면에 표시합니다.
+
+#### `addEventListener()`를 사용하는 이유
+
+HTML에는 `onclick="..."` 같은 JavaScript를 넣지 않고, `script.js`에서 `addEventListener()`로 동작을 연결합니다. 그러면 화면 구조(HTML)와 동작(JavaScript)을 따로 읽고 고칠 수 있고, 같은 이벤트에 필요한 동작도 코드에서 찾기 쉽습니다.
+
+항상 이벤트 위임을 사용하는 것은 아닙니다. 언어 버튼과 메뉴처럼 처음부터 존재하는 요소에는 각각 이벤트를 연결합니다. GitHub 언어 필터 버튼은 API 데이터를 받은 뒤 새로 만들어지므로, 필터 버튼을 그릴 때 각 버튼에 클릭 이벤트를 연결합니다.
+
+#### `STATE` 객체
+
+`STATE`는 여러 화면 기능이 함께 쓰는 현재 값을 모아 둡니다. 지금은 선택 언어, GitHub 저장소 배열, 선택된 언어 필터, 저장소 데이터 로딩 완료 여부를 담습니다.
+
+```js
+const STATE = {
+  language: 'en',
+  githubRepositories: [],
+  activeRepositoryLanguage: 'all',
+  githubDataLoaded: false
+};
+```
+
+값의 이름과 쓰임을 한곳에서 찾을 수 있어, 상태가 늘어날 때 흩어진 전역 변수를 추적하기 쉽습니다. 이벤트가 상태를 바꾸면 화면 렌더 함수가 그 값을 읽어 표시를 갱신합니다.
+
+#### 파일이 서로 연결되는 방법
+
+- `index.html`은 `css/style.css`를 `<link>`로 불러와 화면 모양을 적용하고, `<script src="js/script.js" defer>`로 동작 코드를 연결합니다.
+- `style.css`는 HTML의 요소, 클래스, ID와 `data-theme` 같은 속성을 선택해 색과 배치를 정합니다.
+- `script.js`는 DOM 요소를 선택하고 이벤트를 연결하며, 버튼 조작이나 API 결과에 따라 텍스트·클래스·속성을 바꿉니다.
+- `study.md`는 이 구조와 기능을 배우며 이해한 내용을 기록합니다.
+
+#### 시맨틱 태그와 CSS 선택
+
+- `<header>`는 페이지 머리말, `<nav>`는 이동 링크, `<main>`은 중심 콘텐츠, `<section>`은 주제별 영역, `<footer>`는 끝부분 정보를 나타냅니다.
+- `<article>`은 주변 섹션과 별개로 읽을 수 있는 카드형 콘텐츠에 사용합니다. 이 포트폴리오에서는 경력·프로젝트 카드를 각각 하나의 독립된 항목으로 표시합니다.
+- Flexbox는 한 방향 정렬에 사용합니다. 헤더의 가로 항목, 버튼 모음, 연락처 링크가 예입니다.
+- Grid는 행과 열을 함께 구성할 때 사용합니다. About 사진과 소개글, 경력·전문성·프로젝트 카드가 예입니다.
+- `:root`에 둔 `--color-text`, `--space-md`, `--font-body` 같은 CSS 변수는 `color: var(--color-text)` 또는 `gap: var(--space-md)`처럼 여러 곳에서 재사용합니다. 테마 색은 `data-theme="dark"`에서 변수 값을 바꿉니다.
+
+#### 화면 상태와 데이터 흐름
+
+1. **언어:** 버튼 클릭 → `STATE.language` 변경 → 문구와 접근성 레이블 및 `html lang` 변경 → 선택 언어를 `localStorage`에 저장.
+2. **테마:** 페이지 시작 시 저장된 테마가 있으면 복원하고, 없으면 기기 설정을 적용 → 버튼 클릭 시 `data-theme`와 `aria-pressed` 갱신 → 사용자가 고른 값을 저장.
+3. **메뉴:** 메뉴 버튼 클릭 → `aria-expanded`와 `active` 클래스 전환 → 메뉴 링크 선택 시 메뉴를 닫고 `aria-expanded=false`로 변경.
+4. **스크롤:** 60px 초과면 헤더에 `scrolled`, 300px 초과면 위로 가기 버튼에 `visible` 클래스를 적용. IntersectionObserver는 섹션이 화면에 20% 보이면 reveal 클래스를 적용합니다.
+5. **GitHub:** fetch 시작 → 로딩 표시 → 응답 성공이면 포크를 제외해 `STATE`에 저장 → `map()`으로 카드 생성 → 언어 선택 때 `filter()`로 표시 대상을 정함. 요청 실패면 오류 또는 요청 제한 메시지와 재시도를 보이고, 배열이 비면 빈 상태를 보여 줍니다.
+6. **폼:** blur/submit에서 검사 → 오류가 있으면 각 필드 아래 문구 표시 → 유효하면 전송 중 상태 → Formspree 성공/실패에 따라 상태 문구 갱신.
+
+#### 반응형 및 모바일 퍼스트
+
+- 기본 CSS는 좁은 화면에서 읽기 쉬운 한 열 배치와 접힌 메뉴를 먼저 정합니다.
+- 769px부터 About 영역을 사진과 글의 열로 배치하고, 카드의 열 구성을 넓은 화면에 맞춥니다.
+- 1025px부터 햄버거 버튼을 감추고 전체 가로 내비게이션을 표시합니다.
+- 작은 화면에 필요한 한 열 배치를 기본으로 두고 화면이 넓을 때만 열과 가로 메뉴 규칙을 더합니다. 작은 화면 첫 렌더에서 데스크톱용 배치를 적용한 뒤 되돌리는 대신 필요한 배치만 바로 적용해 초기 레이아웃 계산을 단순하게 유지합니다.
+
+### 평가 보완 완료
+
+평가에서 지적한 실시간 폼 검증과 `STATE` 사용을 코드에 반영했습니다. README와 이 학습 노트에 반응형 화면 차이, 테마 복원, 인터랙션 순서, GitHub 상태·재시도, 이벤트 연결 이유, CSS/Flexbox/Grid 사용, 모바일 퍼스트 선택 이유를 추가로 정리했습니다.

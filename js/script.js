@@ -189,15 +189,17 @@ const englishMessages = {
 
 const englishText = new WeakMap();
 const englishAttributes = new WeakMap();
-let currentLanguage = 'en';
+const STATE = {
+  language: 'en',
+  githubRepositories: [],
+  activeRepositoryLanguage: 'all',
+  githubDataLoaded: false
+};
 let typingTimer = null;
 const githubStatusElement = document.querySelector('#github-status');
 const githubRetryButton = document.querySelector('#github-retry');
 const githubFiltersContainer = document.querySelector('#github-filters');
 const githubProjectsContainer = document.querySelector('#github-projects');
-let githubRepositories = [];
-let activeRepositoryLanguage = 'all';
-let githubDataLoaded = false;
 
 document.querySelectorAll('[data-i18n]').forEach((element) => {
   englishText.set(element, element.textContent.trim());
@@ -212,7 +214,7 @@ document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
 });
 
 function translatedMessage(key) {
-  if (currentLanguage === 'ko') {
+  if (STATE.language === 'ko') {
     return koreanTranslations[key] ?? englishMessages[key] ?? key;
   }
 
@@ -220,12 +222,12 @@ function translatedMessage(key) {
 }
 
 function setLanguage(language) {
-  currentLanguage = language === 'ko' ? 'ko' : 'en';
-  document.documentElement.lang = currentLanguage;
+  STATE.language = language === 'ko' ? 'ko' : 'en';
+  document.documentElement.lang = STATE.language;
 
   document.querySelectorAll('[data-i18n]').forEach((element) => {
     const key = element.dataset.i18n;
-    const translated = currentLanguage === 'ko' ? koreanTranslations[key] : englishText.get(element);
+    const translated = STATE.language === 'ko' ? koreanTranslations[key] : englishText.get(element);
 
     if (translated !== undefined) {
       element.textContent = translated;
@@ -233,7 +235,7 @@ function setLanguage(language) {
   });
 
   document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
-    const translated = currentLanguage === 'ko'
+    const translated = STATE.language === 'ko'
       ? koreanTranslations[element.dataset.i18nAlt]
       : englishAttributes.get(element);
 
@@ -243,7 +245,7 @@ function setLanguage(language) {
   });
 
   document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
-    const translated = currentLanguage === 'ko'
+    const translated = STATE.language === 'ko'
       ? koreanTranslations[element.dataset.i18nAriaLabel]
       : englishAttributes.get(element);
 
@@ -253,7 +255,7 @@ function setLanguage(language) {
   });
 
   document.querySelectorAll('.language-button').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.language === currentLanguage));
+    button.setAttribute('aria-pressed', String(button.dataset.language === STATE.language));
   });
 
   document.querySelectorAll('.error-message[data-message-key]').forEach((element) => {
@@ -269,7 +271,7 @@ function setLanguage(language) {
     githubStatusElement.textContent = translatedMessage(githubStatusElement.dataset.messageKey);
   }
 
-  if (githubDataLoaded) {
+  if (STATE.githubDataLoaded) {
     renderGithubFilters();
     renderGithubProjects();
   }
@@ -278,7 +280,7 @@ function setLanguage(language) {
     startTypingEffect();
   }
 
-  localStorage.setItem('portfolio-language', currentLanguage);
+  localStorage.setItem('portfolio-language', STATE.language);
 }
 
 document.querySelectorAll('.language-button').forEach((button) => {
@@ -386,6 +388,16 @@ const messageInput = document.querySelector('#message');
 const nameError = document.querySelector('#name-error');
 const emailError = document.querySelector('#email-error');
 const messageError = document.querySelector('#message-error');
+const formFields = [
+  { input: nameInput, error: nameError, requiredKey: 'form.nameRequired' },
+  {
+    input: emailInput,
+    error: emailError,
+    requiredKey: 'form.emailRequired',
+    invalidKey: 'form.emailInvalid'
+  },
+  { input: messageInput, error: messageError, requiredKey: 'form.messageRequired' }
+];
 const formStatus = document.querySelector('#form-status');
 const contactNotice = document.querySelector('#contact-notice');
 contactNotice.hidden = false;
@@ -400,36 +412,35 @@ function showFormError(errorElement, key) {
   errorElement.textContent = translatedMessage(key);
 }
 
+function validateField(input, errorElement, requiredMessageKey, invalidMessageKey = null) {
+  clearFormError(errorElement);
+
+  if (input.value.trim() === '') {
+    showFormError(errorElement, requiredMessageKey);
+    return false;
+  }
+
+  if (invalidMessageKey && input.validity.typeMismatch) {
+    showFormError(errorElement, invalidMessageKey);
+    return false;
+  }
+
+  return true;
+}
+
 contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-  clearFormError(nameError);
-  clearFormError(emailError);
-  clearFormError(messageError);
   formStatus.textContent = '';
   delete formStatus.dataset.messageKey;
 
-  let hasError = false;
+  const fieldsAreValid = formFields
+    .map(({ input, error, requiredKey, invalidKey }) => (
+      validateField(input, error, requiredKey, invalidKey)
+    ))
+    .every(Boolean);
 
-  if (nameInput.value.trim() === '') {
-    showFormError(nameError, 'form.nameRequired');
-    hasError = true;
-  }
-
-  if (emailInput.value.trim() === '') {
-    showFormError(emailError, 'form.emailRequired');
-    hasError = true;
-  } else if (emailInput.validity.typeMismatch) {
-    showFormError(emailError, 'form.emailInvalid');
-    hasError = true;
-  }
-
-  if (messageInput.value.trim() === '') {
-    showFormError(messageError, 'form.messageRequired');
-    hasError = true;
-  }
-
-  if (hasError) {
+  if (!fieldsAreValid) {
     return;
   }
 
@@ -462,13 +473,15 @@ contactForm.addEventListener('submit', async (event) => {
   }
 });
 
-[
-  [nameInput, nameError],
-  [emailInput, emailError],
-  [messageInput, messageError]
-].forEach(([input, error]) => {
+formFields.forEach(({ input, error, requiredKey, invalidKey }) => {
   input.addEventListener('input', () => {
-    clearFormError(error);
+    if (error.dataset.messageKey) {
+      validateField(input, error, requiredKey, invalidKey);
+    }
+  });
+
+  input.addEventListener('blur', () => {
+    validateField(input, error, requiredKey, invalidKey);
   });
 });
 
@@ -515,7 +528,7 @@ function setGithubStatus(messageKey, canRetry = false, count = null) {
 
 function renderGithubFilters() {
   const languages = [...new Set(
-    githubRepositories
+    STATE.githubRepositories
       .map(({ language }) => language)
       .filter(Boolean)
   )].sort((first, second) => first.localeCompare(second));
@@ -525,11 +538,11 @@ function renderGithubFilters() {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.language = language;
-    button.setAttribute('aria-pressed', String(language === activeRepositoryLanguage));
+    button.setAttribute('aria-pressed', String(language === STATE.activeRepositoryLanguage));
     button.textContent = language === 'all' ? translatedMessage('github.allLanguages') : language;
 
     button.addEventListener('click', () => {
-      activeRepositoryLanguage = language;
+      STATE.activeRepositoryLanguage = language;
       renderGithubFilters();
       renderGithubProjects();
     });
@@ -541,11 +554,11 @@ function renderGithubFilters() {
 }
 
 function renderGithubProjects() {
-  const visibleRepositories = githubRepositories.filter((repository) => (
-    activeRepositoryLanguage === 'all' || repository.language === activeRepositoryLanguage
+  const visibleRepositories = STATE.githubRepositories.filter((repository) => (
+    STATE.activeRepositoryLanguage === 'all' || repository.language === STATE.activeRepositoryLanguage
   ));
 
-  if (githubRepositories.length === 0) {
+  if (STATE.githubRepositories.length === 0) {
     githubProjectsContainer.replaceChildren();
     setGithubStatus('github.empty');
     return;
@@ -618,14 +631,14 @@ async function fetchGithubProjects() {
       throw new Error('github.error');
     }
 
-    githubRepositories = repositories.filter((repository) => !repository.fork);
-    activeRepositoryLanguage = 'all';
-    githubDataLoaded = true;
+    STATE.githubRepositories = repositories.filter((repository) => !repository.fork);
+    STATE.activeRepositoryLanguage = 'all';
+    STATE.githubDataLoaded = true;
     renderGithubFilters();
     renderGithubProjects();
   } catch (error) {
-    githubDataLoaded = false;
-    githubRepositories = [];
+    STATE.githubDataLoaded = false;
+    STATE.githubRepositories = [];
     githubProjectsContainer.innerHTML = '';
     githubFiltersContainer.innerHTML = '';
     const messageKey = error instanceof Error
