@@ -1,79 +1,89 @@
-﻿# CHAEWON LEE — Engineering Meets Technology
+# CHAEWON LEE — 엔지니어링과 기술의 만남
 
-A bilingual portfolio combining engineering-based technical sales experience with ongoing AI and software learning.
+엔지니어링 기반의 기술영업 경력과 AI·소프트웨어 학습 과정을 한국어와 영어로 소개하는 포트폴리오입니다.
 
-## Project status
+## 프로젝트 현황
 
-- Repository target: [Chaewon81/1-1-my_portfolio](https://github.com/Chaewon81/1-1-my_portfolio)
-- GitHub username for repository cards: `Chaewon81` (configured in `js/script.js`)
-- GitHub Pages: [https://chaewon81.github.io/1-1-my_portfolio/](https://chaewon81.github.io/1-1-my_portfolio/) (published; returned HTTP 200 during the deployment check).
-- Contact form: validation and Formspree AJAX submission are implemented with endpoint `mzegjvyl`; a successful submission is documented in the Formspree screenshot below.
-- Formspree submission screenshot: included below (email address masked).
-- Desktop Hero, mobile view, and full-page interface screenshots are included below.
+- GitHub 저장소는 [Chaewon81/1-1-my_portfolio](https://github.com/Chaewon81/1-1-my_portfolio)입니다.
+- 저장소 카드에 표시할 프로젝트를 가져오도록 `js/script.js`에 GitHub 사용자 이름 `Chaewon81`을 설정했습니다.
+- [GitHub Pages에 포트폴리오를 배포했습니다](https://chaewon81.github.io/1-1-my_portfolio/). 배포 당시 HTTP 200 응답을 확인했습니다.
+- 연락처 양식은 입력값을 검증한 뒤 AJAX로 Formspree에 전송합니다. 아래에서 데스크톱 첫 화면, 모바일 화면, 전체 페이지와 Formspree 제출 확인 화면을 볼 수 있습니다.
 
-## Sections
+## 페이지 구성
 
-Hero, About, Professional Experience, Career Highlights, Expertise, Projects, AI & Digital, GitHub, and Contact.
+첫 화면(Hero), 소개, 주요 경력, 주요 경력 사례, 전문 역량, 주요 프로젝트, AI 및 디지털 전환, GitHub 프로젝트, 연락처로 구성됩니다.
 
-## Features
+## 주요 기능
 
-- English/Korean switching with saved preference
-- Responsive mobile navigation and layouts
-- Light/dark theme with saved preference and system color-scheme detection
-- Smooth section navigation, scroll-to-top, and reveal animation
-- GitHub repository cards, language filter, and loading/success/error/empty states
-- Contact form validation and Formspree email delivery
-- Hero typing effect with reduced-motion support
+- 한국어와 영어 전환 및 언어 설정 저장
+- 화면 크기에 맞춰 바뀌는 메뉴와 레이아웃
+- 라이트·다크 테마 전환, 테마 설정 저장 및 시스템 테마 감지
+- 섹션 간 부드러운 스크롤, 맨 위로 이동 버튼, 섹션이 나타날 때의 애니메이션
+- GitHub 저장소 카드와 프로그래밍 언어 필터, 로딩·성공·오류·결과 없음 상태 표시
+- 연락처 양식 입력값 검증 및 Formspree를 통한 이메일 전송
+- 첫 화면의 타이핑 효과와 동작 줄이기 설정 지원
 
-## Screenshots
+## 스크린샷
 
-### Portfolio hero — dark theme
+### 데스크톱 첫 화면 (다크 테마)
 
-![Portfolio Hero section in dark theme](images/portfolio-hero-dark.png)
+![다크 테마를 적용한 포트폴리오 첫 화면](images/portfolio-hero-dark.png)
 
-### Mobile view
+### 모바일 화면
 
-![Portfolio mobile screenshot](images/portfolio-mobile.png)
+![모바일에서 본 포트폴리오](images/portfolio-mobile.png)
 
-### Full-page capture
+### 전체 페이지
 
-[Open or download the complete full-page screenshot](images/portfolio-full-page.png) (PNG, 800 × 16,384).
+[전체 페이지 스크린샷 열기 또는 다운로드](images/portfolio-full-page.png) (PNG, 800 × 16,384픽셀)
 
-### Formspree submission confirmation
+### Formspree 제출 확인
 
-![Formspree submission confirmation with the email address hidden](images/formspree-confirmation.png)
+![수신자 이메일 주소를 가린 Formspree 제출 확인 화면](images/formspree-confirmation.png)
 
-The screenshot confirms a form submission reached Formspree. The recipient email is hidden for privacy.
+연락처 양식의 제출 내용이 Formspree에 도착한 화면입니다. 개인정보 보호를 위해 수신자 이메일 주소를 가렸습니다.
 
-## Technology
+## 사용 기술
 
-Plain HTML, CSS, and JavaScript. No framework or CSS library is used.
+HTML, CSS, JavaScript만 사용했으며 프레임워크와 CSS 라이브러리는 사용하지 않았습니다.
 
-## Run locally
+## 로컬에서 실행하기
 
-Open `index.html` with a local web server such as VS Code Live Server. GitHub API and Formspree requests need network access.
+VS Code Live Server와 같은 로컬 웹 서버로 `index.html`을 엽니다. GitHub API와 Formspree에 요청을 보내려면 네트워크 연결이 필요합니다.
 
-## Interaction and deployment notes
+## 화면 동작과 배포
 
-- The header gains its scrolled background after 60px.
-- The scroll-to-top button appears after 300px.
-- Section reveal uses an `IntersectionObserver` threshold of `0.2`.
-- Responsive breakpoints are 768px and 1024px. Below 769px, content and navigation use a compact stacked layout with a menu button; from 769px the About layout gains columns; from 1025px the full horizontal navigation replaces the menu button.
-- CSS starts with the small-screen layout, then adds wider-screen changes at each breakpoint. On phones, the initial layout can use its needed single-column rules directly; the browser only applies column and desktop navigation changes at wider viewports, keeping the small-screen first layout straightforward.
-- Theme startup first checks `localStorage`; if there is no saved choice, it follows the device's light/dark preference. Pressing the theme button updates the page and saves the explicit choice for the next visit.
-- On mobile, the menu button toggles the navigation and `aria-expanded`; choosing a section link closes the menu. Scrolling past 60px styles the header, and past 300px reveals the scroll-to-top button.
-- GitHub shows loading while requesting data, cards on success, a message when there are no repositories (or none for the chosen language), and an error with a retry button when a request fails or is rate-limited.
-- Contact fields are checked on blur and on submit. If an error is already visible, typing updates it immediately; valid input clears the message. A valid submission shows sending/success/error status.
-- `addEventListener()` keeps JavaScript behavior in `script.js` instead of mixing it into HTML attributes. Fixed controls have their own listeners; GitHub filter buttons receive listeners when the buttons are rendered.
-- The site publishes from `main` at the repository root. Future pushes to `main` update the live site.
-- Formspree endpoint `mzegjvyl` handles contact form submissions.
+### 스크롤과 메뉴
 
-## 한국어 안내
+- 페이지를 60px 넘게 스크롤하면 헤더에 배경색이 적용되고, 300px를 넘으면 맨 위로 이동 버튼이 나타납니다.
+- 섹션이 화면에 나타나는 시점을 감지할 때 `IntersectionObserver`의 임계값으로 `0.2`를 사용합니다.
+- 모바일에서 메뉴 버튼을 누르면 메뉴가 열리거나 닫히고 `aria-expanded` 값도 함께 바뀝니다. 섹션 링크를 선택하면 메뉴가 닫힙니다.
 
-엔지니어링 기반 기술영업 경력과 AI·소프트웨어 학습을 함께 소개하는 한·영 포트폴리오입니다. 순수 HTML, CSS, JavaScript로 제작했습니다.
+### 반응형 레이아웃
 
-영어/한국어 전환, 반응형 메뉴, 테마 저장과 시스템 테마 감지, GitHub 저장소 API와 언어 필터, 폼 검증과 Formspree AJAX 이메일 전송을 포함합니다. README에 다크 테마 Hero, 모바일 화면, 전체 페이지, 이메일 주소를 가린 Formspree 제출 확인 캡처와 스크롤 동작 기준을 기록했습니다. 사이트는 GitHub Pages에 배포되어 있습니다.
+CSS는 작은 화면의 단일 열 레이아웃을 기본으로 적용하고, 화면 너비가 768px와 1024px를 넘을 때마다 스타일을 추가합니다.
 
+- 768px 이하에서는 콘텐츠와 메뉴를 세로로 배치하고 메뉴 버튼을 표시합니다.
+- 769px부터는 소개 섹션을 여러 열로 나눕니다.
+- 1025px부터는 메뉴 버튼 대신 전체 메뉴를 가로로 표시합니다.
 
+### 테마
 
+페이지를 열면 먼저 `localStorage`에서 저장된 테마를 확인합니다. 저장된 설정이 없으면 기기의 라이트·다크 모드 설정을 따릅니다. 테마 버튼을 누르면 화면에 선택한 테마를 바로 적용하고 다음 방문을 위해 저장합니다.
 
+### GitHub 저장소
+
+데이터를 요청하는 동안 로딩 상태를 표시하고, 요청이 성공하면 저장소 카드를 보여 줍니다. 공개 저장소가 없거나 선택한 언어에 해당하는 저장소가 없으면 안내 문구를 표시합니다. 요청에 실패하거나 API 호출 한도에 도달하면 오류 메시지와 재시도 버튼을 표시합니다.
+
+### 연락처 양식
+
+- 입력란에서 포커스가 벗어날 때와 양식을 제출할 때 입력값을 검사합니다. 오류 메시지가 표시된 상태에서 입력을 수정하면 메시지가 즉시 갱신되고, 입력값이 유효해지면 메시지가 사라집니다.
+- 검증을 통과한 양식은 Formspree 엔드포인트 `mzegjvyl`로 전송합니다. 화면에 전송 중, 성공 또는 오류 상태를 표시합니다.
+
+### 이벤트 처리
+
+HTML 속성에 이벤트 처리 코드를 넣는 대신 `script.js`에서 `addEventListener()`로 이벤트 리스너를 등록합니다. 고정된 버튼에는 각각 리스너를 등록하고, GitHub 언어 필터 버튼에는 화면에 버튼을 생성할 때 리스너를 등록합니다.
+
+### GitHub Pages 배포
+
+GitHub Pages는 `main` 브랜치의 저장소 루트에서 사이트를 배포합니다. `main`에 변경 사항을 푸시하면 배포된 사이트에 반영됩니다.
